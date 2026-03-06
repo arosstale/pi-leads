@@ -1,0 +1,10 @@
+{
+  "name": "@artale/pi-leads",
+  "version": "1.0.0",
+  "description": "Terminal CRM and outreach pipeline. Track prospects, manage follow-ups, draft messages.",
+  "keywords": ["pi-package","pi-extension","crm","leads","pipeline","sales"],
+  "license": "MIT",
+  "author": "artale",
+  "repository": { "type": "git", "url": "https://github.com/arosstale/pi-leads.git" },
+  "extensions": ["extensions/pi-leads.ts"]
+}
