@@ -82,7 +82,7 @@ function parseArgs(args: string): { positional: string[]; flags: Record<string, 
 export default function piLeads(pi: ExtensionAPI) {
   pi.registerCommand("leads", {
     description: "CRM pipeline. /leads [add|list|show|update|followup|pipeline|draft|stats|export]",
-    execute: async (ctx, args) => {
+    handler: async (args, ctx) => {
       const { positional, flags } = parseArgs(args.trim());
       const sub = positional[0]?.toLowerCase() || "help";
 
@@ -307,7 +307,7 @@ export default function piLeads(pi: ExtensionAPI) {
   });
 
   // LLM Tools
-  pi.registerTool("leads_add", {
+  pi.registerTool({ name: "leads_add",
     description: "Add a new lead to the CRM pipeline",
     parameters: Type.Object({
       name: Type.String(), email: Type.Optional(Type.String()),
@@ -329,7 +329,7 @@ export default function piLeads(pi: ExtensionAPI) {
     },
   });
 
-  pi.registerTool("leads_search", {
+  pi.registerTool({ name: "leads_search",
     description: "Search leads by name, company, or stage",
     parameters: Type.Object({ query: Type.Optional(Type.String()), stage: Type.Optional(Type.String()) }),
     execute: async (p) => {
@@ -344,7 +344,7 @@ export default function piLeads(pi: ExtensionAPI) {
     },
   });
 
-  pi.registerTool("leads_followup", {
+  pi.registerTool({ name: "leads_followup",
     description: "Get leads that need follow-up (no activity in 3+ days)",
     parameters: Type.Object({}),
     execute: async () => {
@@ -354,7 +354,7 @@ export default function piLeads(pi: ExtensionAPI) {
     },
   });
 
-  pi.registerTool("leads_pipeline", {
+  pi.registerTool({ name: "leads_pipeline",
     description: "Get pipeline summary — count and value per stage",
     parameters: Type.Object({}),
     execute: async () => {
