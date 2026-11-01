@@ -13,7 +13,7 @@
  * /leads stats                  → conversion metrics
  * /leads export [csv|json]      → export data
  */
-import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "@sinclair/typebox";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -314,7 +314,7 @@ export default function piLeads(pi: ExtensionAPI) {
       company: Type.Optional(Type.String()), stage: Type.Optional(Type.String()),
       value: Type.Optional(Type.Number()), notes: Type.Optional(Type.String()),
     }),
-    execute: async (p) => {
+    execute: async (_toolCallId, p) => {
       const leads = loadLeads();
       const lead: Lead = {
         id: nextId(leads), name: p.name, email: p.email || "",
@@ -332,7 +332,7 @@ export default function piLeads(pi: ExtensionAPI) {
   pi.registerTool({ name: "leads_search",
     description: "Search leads by name, company, or stage",
     parameters: Type.Object({ query: Type.Optional(Type.String()), stage: Type.Optional(Type.String()) }),
-    execute: async (p) => {
+    execute: async (_toolCallId, p) => {
       const leads = loadLeads();
       let filtered = leads;
       if (p.stage) filtered = filtered.filter(l => l.stage === p.stage);

@@ -14,20 +14,38 @@
   "author": "artale",
   "repository": {
     "type": "git",
-    "url": "https://github.com/artale93/pi-leads.git"
+    "url": "git+https://gitlab.com/artale93/gh-repo.git",
+    "directory": "packages/pi-leads"
   },
   "extensions": [
     "extensions/pi-leads.ts"
   ],
+  "scripts": {
+    "test": "pi -ne --no-tools -e \"extensions/pi-leads.ts\" -p \"reply with one word: loaded\"",
+    "build": "echo \"build ok\""
+  },
   "pi": {
-    "commands": [
-      "leads"
-    ],
-    "tools": [
-      "leads_add",
-      "leads_search",
-      "leads_followup",
-      "leads_pipeline"
+    "extensions": [
+      "./extensions/pi-leads.ts"
     ]
+  },
+  "homepage": "https://gitlab.com/artale93/gh-repo/-/tree/master/packages/pi-leads",
+  "bugs": {
+    "url": "https://gitlab.com/artale93/gh-repo/-/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=1.0.0"
+  },
+  "files": [
+    "README.md",
+    "extensions/**/*",
+    "src/**/*",
+    "policy/**/*"
+  ],
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.0"
   }
 }
