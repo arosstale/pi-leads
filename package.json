@@ -1,6 +1,6 @@
 {
   "name": "@artale/pi-leads",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Terminal CRM and outreach pipeline. Track prospects, manage follow-ups, draft messages.",
   "keywords": [
     "pi-package",
@@ -14,8 +14,7 @@
   "author": "artale",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/artale93/gh-repo.git",
-    "directory": "packages/pi-leads"
+    "url": "git+https://github.com/arosstale/pi-leads.git"
   },
   "extensions": [
     "extensions/pi-leads.ts"
@@ -29,9 +28,9 @@
       "./extensions/pi-leads.ts"
     ]
   },
-  "homepage": "https://gitlab.com/artale93/gh-repo/-/tree/master/packages/pi-leads",
+  "homepage": "https://github.com/arosstale/pi-leads#readme",
   "bugs": {
-    "url": "https://gitlab.com/artale93/gh-repo/-/issues"
+    "url": "https://github.com/arosstale/pi-leads/issues"
   },
   "publishConfig": {
     "access": "public"
